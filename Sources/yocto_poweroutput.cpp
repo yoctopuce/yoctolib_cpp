@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- *  $Id: yocto_poweroutput.cpp version 2.1.16695 (build 76695) $
+ *  $Id: yocto_poweroutput.cpp version 2.1.17561 (build 77561) $
  *
  *  Implements yFindPowerOutput(), the high-level API for PowerOutput functions
  *

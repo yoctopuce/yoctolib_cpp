@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- *  $Id: yocto_proximity.cpp version 2.1.16695 (build 76695) $
+ *  $Id: yocto_proximity.cpp version 2.1.17561 (build 77561) $
  *
  *  Implements yFindProximity(), the high-level API for Proximity functions
  *

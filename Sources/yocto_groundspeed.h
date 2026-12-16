@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- *  $Id: yocto_groundspeed.h version 2.1.16695 (build 76695) $
+ *  $Id: yocto_groundspeed.h version 2.1.17561 (build 77561) $
  *
  *  Declares yFindGroundSpeed(), the high-level API for GroundSpeed functions
  *

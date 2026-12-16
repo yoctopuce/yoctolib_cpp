@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- * $Id: yssl.c version 2.1.16695 (build 76695) $
+ * $Id: yssl.c version 2.1.17561 (build 77561) $
  *
  * Implementation of a client TCP stack with SSL
  *
@@ -254,9 +254,11 @@ const char *mbedtls_ssl_named_group_to_str(uint16_t in)
 }
 #endif
 
+#define ADD_DEFAULT_X509_CERTS
 int yTcpInitSSL(char *errmsg)
 {
     psa_status_t status;
+    int i;
     SSLLOG("Init OpenSSL\n");
 #ifdef DEBUG_SSL
     // activate debug logs
@@ -281,11 +283,13 @@ int yTcpInitSSL(char *errmsg)
     mbedtls_x509_crt_init(&srvcert);
     mbedtls_pk_init(&pkey);
 #ifdef ADD_DEFAULT_X509_CERTS
-    ret = mbedtls_x509_crt_parse(&cachain, (const unsigned char*)SSL_CA_PEM,
-                                 sizeof(SSL_CA_PEM));
-
-    if (ret != 0) {
-        return FMT_MBEDTLS_ERR(ret);
+    for (i = 0; i < yrootca_count;i++) {
+        int ret = mbedtls_x509_crt_parse(&cachain, (const unsigned char*)yrootca_list[i].der,yrootca_list[i].der_len);
+        if (ret != 0) {
+            FMT_MBEDTLS_ERR(ret);
+            dbglog("Unable to import root ca (error: %s)\n", errmsg);
+            continue;
+        }
     }
 #endif
 
@@ -315,9 +319,10 @@ int yTcpSetSrvCertificateSSL(const char *certfile, const char *keyfile, char *er
         if (YFOPEN(&fd, keyfile, "r") != 0) {
             return YERRMSG(YAPI_SSL_ERROR, "Private key file does not exist!");
         }
-        len = fread(buffer, 1, sizeof(buffer)-1, fd);
+        len = fread(buffer, 1, sizeof(buffer) - 1, fd);
         fclose(fd);
-        if (len < 256) { // under 256 bytes, this is definitely wrong
+        if (len < 256) {
+            // under 256 bytes, this is definitely wrong
             return YERRMSG(YAPI_SSL_ERROR, "Unable to read private key file");
         }
         mbedtls_pk_free(&pkey);
@@ -339,9 +344,10 @@ int yTcpSetSrvCertificateSSL(const char *certfile, const char *keyfile, char *er
         if (YFOPEN(&fd, certfile, "r") != 0) {
             return YERRMSG(YAPI_SSL_ERROR, "SSL certificate file does not exist!");
         }
-        len = fread(buffer, 1, sizeof(buffer)-1, fd);
+        len = fread(buffer, 1, sizeof(buffer) - 1, fd);
         fclose(fd);
-        if (len < 256) { // under 256 bytes, this is definitely wrong
+        if (len < 256) {
+            // under 256 bytes, this is definitely wrong
             return YERRMSG(YAPI_SSL_ERROR, "Unable to read SSL certificate file");
         }
         mbedtls_x509_crt_init(&srvcert);
@@ -390,6 +396,9 @@ int yTcpDownloadSSLCert(const char *host, int port, u64 mstimeout, u8 *buffer, u
     const char *pem_begin_crt = "-----BEGIN CERTIFICATE-----\n";
     const char *pem_end_crt = "-----END CERTIFICATE-----\n";
     int res;
+    size_t written;
+    int mbedtls_res;
+
     res = yTcpOpenSSL(&sslSkt, host, port, 1, mstimeout, errmsg);
     if (res < 0) {
         return res;
@@ -400,30 +409,35 @@ int yTcpDownloadSSLCert(const char *host, int port, u64 mstimeout, u8 *buffer, u
     chain = mbedtls_ssl_get_peer_cert(sslSkt->ssl);
     *neededsize = 0;
     res = YAPI_SUCCESS;
-    while (chain != NULL) {
-        size_t written = 0;
-        int mbedtls_res = mbedtls_pem_write_buffer(
-            pem_begin_crt, pem_end_crt, chain->raw.p, chain->raw.len,
-            buffer, maxsize, &written);
-        if (mbedtls_res == MBEDTLS_ERR_BASE64_BUFFER_TOO_SMALL) {
-            *neededsize += (u32)written;
-            if (errmsg) {
-                YSPRINTF(errmsg, YOCTO_ERRMSG_LEN, "Certificate is too big to fit in the buffer");
-            }
-            res = YAPI_BUFFER_TOO_SMALL;
-        } else if (mbedtls_res < 0) {
-            yTcpCloseSSL(sslSkt);
-            return FMT_MBEDTLS_ERR(mbedtls_res);
-        } else {
-            if (written > 0) {
-                written--; //mbedtls_pem_write_buffer return a null terminated string
-                *neededsize += (u32)written;
-                buffer += (u32)written;
-                maxsize -= (u32)written;
-            }
-        }
-        chain = chain->next;
+    // root ca is at the end of the chain
+    while (chain != NULL && chain->next != NULL) {
+         chain = chain->next;
     }
+    if (chain == NULL) {
+        return YERRMSG(YAPI_SSL_ERROR, "Unable to get remote certificate");
+    }
+    written = 0;
+    mbedtls_res = mbedtls_pem_write_buffer(
+        pem_begin_crt, pem_end_crt, chain->raw.p, chain->raw.len,
+        buffer, maxsize, &written);
+    if (mbedtls_res == MBEDTLS_ERR_BASE64_BUFFER_TOO_SMALL) {
+        *neededsize += (u32)written;
+        if (errmsg) {
+            YSPRINTF(errmsg, YOCTO_ERRMSG_LEN, "Certificate is too big to fit in the buffer");
+        }
+        res = YAPI_BUFFER_TOO_SMALL;
+    } else if (mbedtls_res < 0) {
+        yTcpCloseSSL(sslSkt);
+        return FMT_MBEDTLS_ERR(mbedtls_res);
+    } else {
+        if (written > 0) {
+            written--; //mbedtls_pem_write_buffer return a null terminated string
+            *neededsize += (u32)written;
+            buffer += (u32)written;
+            maxsize -= (u32)written;
+        }
+    }
+   
     yTcpCloseSSL(sslSkt);
     return res;
 }
@@ -583,7 +597,6 @@ static int do_ssl_handshake(YSSL_SOCKET yssl, int skip_cert_validation, char *er
 #endif
     return YAPI_SUCCESS;
 }
-
 
 static int setup_ssl(yssl_socket_st *yssl, const char *remote_hostname, int skip_cert_validation, char *errmsg)
 {

@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- *  $Id: yocto_angularspeed.h version 2.1.16695 (build 76695) $
+ *  $Id: yocto_angularspeed.h version 2.1.17561 (build 77561) $
  *
  *  Declares yFindAngularSpeed(), the high-level API for AngularSpeed functions
  *

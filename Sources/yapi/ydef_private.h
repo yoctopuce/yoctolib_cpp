@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- * $Id: ydef_private.h version 2.1.16695 (build 76695) $
+ * $Id: ydef_private.h version 2.1.17561 (build 77561) $
  *
  * Standard definitions common to all yoctopuce projects
  *

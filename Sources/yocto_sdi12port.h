@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- *  $Id: yocto_sdi12port.h version 2.1.16695 (build 76695) $
+ *  $Id: yocto_sdi12port.h version 2.1.17561 (build 77561) $
  *
  *  Declares yFindSdi12Port(), the high-level API for Sdi12Port functions
  *

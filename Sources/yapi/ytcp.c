@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- * $Id: ytcp.c version 2.1.16695 (build 76695) $
+ * $Id: ytcp.c version 2.1.17561 (build 77561) $
  *
  * Implementation of a client TCP stack
  *
@@ -481,7 +481,7 @@ int yStartWakeUpSocket(WakeUpSocket *wuce, char *errmsg)
         return yNetSetErr();
     }
     optval = 1;
-    setsockopt(wuce->listensock,SOL_SOCKET,SO_REUSEADDR, (char*)&optval, sizeof(optval));
+    setsockopt(wuce->listensock, SOL_SOCKET, SO_REUSEADDR, (char*)&optval, sizeof(optval));
 
     localh_size = sizeof(localh);
     // set port to 0 since we accept any port
@@ -757,7 +757,7 @@ int yTcpOpenBasicEx(YSOCKET *newskt, const IPvX_ADDR *ip, u16 port, char *errmsg
 #endif
 #endif
     YPERF_TCP_LEAVE(TCPOpen_setsockopt_noblock);
-    iResult = connect(skt, (struct sockaddr *)&addr, addrlen);
+    iResult = connect(skt, (struct sockaddr*)&addr, addrlen);
     if (iResult < 0) {
 #ifdef WINDOWS_API
         if (SOCK_ERR == WSAEWOULDBLOCK) {
@@ -820,14 +820,14 @@ int yTcpOpenBasicExFinalize(YSOCKET skt)
 
     // Get buffer size
     optlen = sizeof(tcp_sendbuffer);
-    if (getsockopt(skt, SOL_SOCKET, SO_SNDBUF, (void *)&tcp_sendbuffer, &optlen) >= 0) {
+    if (getsockopt(skt, SOL_SOCKET, SO_SNDBUF, (void*)&tcp_sendbuffer, &optlen) >= 0) {
 #if 0
         dbglog("Default windows size is %d\n", tcp_sendbuffer);
 #endif
         if (tcp_sendbuffer < DEFAULT_TCP_MAX_WINDOW_SIZE) {
             // Set buffer size to 64k
             tcp_sendbuffer = DEFAULT_TCP_MAX_WINDOW_SIZE;
-            if (setsockopt(skt, SOL_SOCKET, SO_SNDBUF, (void *)&tcp_sendbuffer, sizeof(tcp_sendbuffer)) < 0) {
+            if (setsockopt(skt, SOL_SOCKET, SO_SNDBUF, (void*)&tcp_sendbuffer, sizeof(tcp_sendbuffer)) < 0) {
 #if 0
                 switch (errno) {
                     case EBADF:
@@ -1050,7 +1050,7 @@ u32 yTcpGetRcvBufSizeBasic(YSOCKET skt)
 {
     u32 winsize;
     socklen_t optlen = sizeof(winsize);
-    if (getsockopt(skt,SOL_SOCKET,SO_RCVBUF, (u8*)&winsize, &optlen) < 0) {
+    if (getsockopt(skt, SOL_SOCKET, SO_RCVBUF, (u8*)&winsize, &optlen) < 0) {
         return 0;
     }
     return winsize;
@@ -1578,10 +1578,12 @@ exit:
                         chunklen = decodeHex(buffer, nbdigit);
                         if (chunklen) {
                             memcpy(w, p, chunklen);
-                            p += chunklen;
+                            p += chunklen + 2;
+                            w += chunklen;
                         }
                     } while (chunklen);
                     *out_buffer = newdata;
+                    res = (int)(w - newdata);
                     yFree(replybuf);
                 }
             }
@@ -2150,7 +2152,7 @@ int ySocketOpenBindMulti(YSOCKET_MULTI *newskt, IPvX_ADDR *local_ip, int is_udp,
 {
     YSOCKET sock;
     int res;
-    
+
     res = ySocketOpenBindBasic(&sock, local_ip, is_udp, sin6_scope_id, port, sockFlags);
     if (res == YAPI_SUCCESS) {
         *newskt = yMalloc(sizeof(YSOCKET_MULTI_ST));
@@ -2171,8 +2173,8 @@ int yUdpWriteBasic(YSOCKET skt, IPvX_ADDR *dest_ip, u16 dest_port, const u8 *buf
 {
     int sent, socklen;
     struct sockaddr_storage storage;
-    struct sockaddr_in6 *addr_ipv6 = (struct sockaddr_in6 *)&storage;
-    struct sockaddr_in *addr_ipv4 = (struct sockaddr_in *)&storage;
+    struct sockaddr_in6 *addr_ipv6 = (struct sockaddr_in6*)&storage;
+    struct sockaddr_in *addr_ipv4 = (struct sockaddr_in*)&storage;
     memset(&storage, 0, sizeof(struct sockaddr_storage));
     if (!isIPv4(dest_ip)) {
         socklen = sizeof(struct sockaddr_in6);
@@ -2216,11 +2218,11 @@ int yUdpReadBasic(YSOCKET skt, u8 *buffer, int len, IPvX_ADDR *ip_out, u16 *port
     int received = (int)yrecvfrom(skt, (char *)buffer, len, 0, (struct sockaddr *)&storage, &sockaddr_remote_size);
     if (received > 0) {
         if (sockaddr_remote_size == sizeof(struct sockaddr_in6)) {
-            struct sockaddr_in6 *addr_ipv6 = (struct sockaddr_in6 *)&storage;
+            struct sockaddr_in6 *addr_ipv6 = (struct sockaddr_in6*)&storage;
             memcpy(&remote_ip.v6.addr, &addr_ipv6->sin6_addr, sizeof(addr_ipv6->sin6_addr));
             remote_port = ntohs(addr_ipv6->sin6_port);
         } else {
-            struct sockaddr_in *addr_ipv4 = (struct sockaddr_in *)&storage;
+            struct sockaddr_in *addr_ipv4 = (struct sockaddr_in*)&storage;
             setIPv4Val(&remote_ip, addr_ipv4->sin_addr.s_addr);
             remote_port = ntohs(addr_ipv4->sin_port);
         }
@@ -2253,7 +2255,7 @@ int yUdpRegisterMCASTBasic(YSOCKET skt, IPvX_ADDR *localAddr, IPvX_ADDR *mcastAd
         memset(&mcast_membership, 0, sizeof(mcast_membership));
         mcast_membership.imr_multiaddr.s_addr = mcastAddr->v4.addr.Val;
         mcast_membership.imr_interface.s_addr = localAddr->v4.addr.Val;
-        if (setsockopt(skt, IPPROTO_IP, IP_ADD_MEMBERSHIP, (void *)&mcast_membership, sizeof(mcast_membership)) < 0) {
+        if (setsockopt(skt, IPPROTO_IP, IP_ADD_MEMBERSHIP, (void*)&mcast_membership, sizeof(mcast_membership)) < 0) {
             res = yNetLogErr();
         }
     } else {
@@ -2261,7 +2263,7 @@ int yUdpRegisterMCASTBasic(YSOCKET skt, IPvX_ADDR *localAddr, IPvX_ADDR *mcastAd
         memset(&mcast_membership6, 0, sizeof(mcast_membership6));
         memcpy(&mcast_membership6.ipv6mr_multiaddr, mcastAddr, sizeof(mcast_membership6.ipv6mr_multiaddr));
         mcast_membership6.ipv6mr_interface = interfaceNo;
-        if (setsockopt(skt, IPPROTO_IPV6, IPV6_ADD_MEMBERSHIP, (void *)&mcast_membership6, sizeof(mcast_membership6)) < 0) {
+        if (setsockopt(skt, IPPROTO_IPV6, IPV6_ADD_MEMBERSHIP, (void*)&mcast_membership6, sizeof(mcast_membership6)) < 0) {
             res = yNetLogErr();
         }
     }
@@ -3325,7 +3327,7 @@ static int ws_parseIncomingFrame(HubSt *hub, u8 *buffer, int pktlen, char *errms
         //WSLOG("%"FMTu64": META type=%d len=%d\n",reltime, meta->announce.metaType, pktlen);
         switch (meta->announce.metaType) {
         case USB_META_WS_ANNOUNCE:
-            if (meta->announce.version < USB_META_WS_PROTO_V1 || pktlen < USB_META_WS_ANNOUNCE_SIZE) {
+            if (meta->announce.version<USB_META_WS_PROTO_V1 || pktlen < USB_META_WS_ANNOUNCE_SIZE) {
                 return YAPI_SUCCESS;
             }
             hub->ws.remoteVersion = meta->announce.version;
@@ -3349,7 +3351,7 @@ static int ws_parseIncomingFrame(HubSt *hub, u8 *buffer, int pktlen, char *errms
         case USB_META_WS_AUTHENTICATION:
             if (hub->ws.base_state != WS_BASE_AUTHENTICATING)
                 return YAPI_SUCCESS;
-            if (meta->auth.version < USB_META_WS_PROTO_V1 || (u32)pktlen < USB_META_WS_AUTHENTICATION_SIZE) {
+            if (meta->auth.version<USB_META_WS_PROTO_V1 || (u32)pktlen < USB_META_WS_AUTHENTICATION_SIZE) {
                 return YAPI_SUCCESS;
             }
             hub->ws.tcpRoundTripTime = (u32)(yapiGetTickCount() - hub->ws.connectionTime + 1);
@@ -4396,7 +4398,7 @@ YSTATIC int yDetectNetworkInterfaces(IPvX_ADDR *only_ip, os_ifaces *interfaces, 
     struct ifaddrs *p = NULL;
     int nbDetectedIfaces = 0;
     memset(interfaces, 0, max_nb_interfaces * sizeof(os_ifaces));
-    if (getifaddrs(&if_addrs) != 0){
+    if (getifaddrs(&if_addrs) != 0) {
         yNetLogErr();
         return -1;
     }
@@ -4415,13 +4417,13 @@ YSTATIC int yDetectNetworkInterfaces(IPvX_ADDR *only_ip, os_ifaces *interfaces, 
                 p = p->ifa_next;
                 continue;
             }
-            if ((p->ifa_flags& IFF_LOOPBACK) == 0 ) {
+            if ((p->ifa_flags & IFF_LOOPBACK) == 0) {
                 if (p->ifa_flags & IFF_UP && p->ifa_flags & IFF_RUNNING && nbDetectedIfaces < max_nb_interfaces) {
-                    if (p->ifa_flags & IFF_MULTICAST){
+                    if (p->ifa_flags & IFF_MULTICAST) {
                         interfaces[nbDetectedIfaces].flags |= OS_IFACE_CAN_MCAST;
                     }
                     ystrcpy(interfaces[nbDetectedIfaces].name, OS_IFACE_NAME_MAX_LEN, p->ifa_name);
-                    interfaces[nbDetectedIfaces].ifindex = if_nametoindex(p->ifa_name);  
+                    interfaces[nbDetectedIfaces].ifindex = if_nametoindex(p->ifa_name);
                     if (interfaces[nbDetectedIfaces].ifindex == 0) {
                         dbglog("Warning: Unable to get interfaces index for %s\n", p->ifa_name);
                     }

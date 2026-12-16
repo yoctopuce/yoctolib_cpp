@@ -62,6 +62,9 @@
     <ClCompile Include="..\..\..\Sources\yapi\yssl.c">
       <Filter>Yoctopuce\yapi</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\..\Sources\yapi\rootca.c">
+      <Filter>Yoctopuce\yapi</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\..\Sources\yapi\mbedtls\library\debug.c">
       <Filter>Yoctopuce\yapi\MbedTLS\library</Filter>
     </ClCompile>
@@ -81,6 +84,9 @@
       <Filter>Yoctopuce\yapi\MbedTLS\library</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\Sources\yapi\mbedtls\library\ssl_msg.c">
+      <Filter>Yoctopuce\yapi\MbedTLS\library</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Sources\yapi\mbedtls\library\ssl_ticket.c">
       <Filter>Yoctopuce\yapi\MbedTLS\library</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\Sources\yapi\mbedtls\library\ssl_tls.c">

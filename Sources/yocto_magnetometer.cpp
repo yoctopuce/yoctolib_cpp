@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- *  $Id: yocto_magnetometer.cpp version 2.1.16695 (build 76695) $
+ *  $Id: yocto_magnetometer.cpp version 2.1.17561 (build 77561) $
  *
  *  Implements yFindMagnetometer(), the high-level API for Magnetometer functions
  *

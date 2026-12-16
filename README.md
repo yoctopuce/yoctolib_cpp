@@ -315,6 +315,7 @@ required by the library:
 /Sources/yapi/ypkt_win.c
 /Sources/yapi/ypkt_osx.c
 /Sources/yapi/yssl.c
+/Sources/yapi/rootca.c
 /Sources/yapi/yapi.h
 /Sources/yapi/ydef.h
 /Sources/yapi/yfifo.h

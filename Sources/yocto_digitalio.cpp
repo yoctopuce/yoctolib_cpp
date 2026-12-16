@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- *  $Id: yocto_digitalio.cpp version 2.1.16695 (build 76695) $
+ *  $Id: yocto_digitalio.cpp version 2.1.17561 (build 77561) $
  *
  *  Implements yFindDigitalIO(), the high-level API for DigitalIO functions
  *

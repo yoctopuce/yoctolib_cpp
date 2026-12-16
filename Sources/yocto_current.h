@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- *  $Id: yocto_current.h version 2.1.16695 (build 76695) $
+ *  $Id: yocto_current.h version 2.1.17561 (build 77561) $
  *
  *  Declares yFindCurrent(), the high-level API for Current functions
  *

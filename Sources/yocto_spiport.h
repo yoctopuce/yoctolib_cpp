@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- *  $Id: yocto_spiport.h version 2.1.16695 (build 76695) $
+ *  $Id: yocto_spiport.h version 2.1.17561 (build 77561) $
  *
  *  Declares yFindSpiPort(), the high-level API for SpiPort functions
  *

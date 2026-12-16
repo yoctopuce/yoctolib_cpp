@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- *  $Id: yocto_temperature.h version 2.1.16695 (build 76695) $
+ *  $Id: yocto_temperature.h version 2.1.17561 (build 77561) $
  *
  *  Declares yFindTemperature(), the high-level API for Temperature functions
  *
@@ -82,6 +82,7 @@ typedef enum {
     Y_SENSORTYPE_IR = 15,
     Y_SENSORTYPE_RES_PT1000 = 16,
     Y_SENSORTYPE_CHANNEL_OFF = 17,
+    Y_SENSORTYPE_TYPE_C = 18,
     Y_SENSORTYPE_INVALID = -1,
 } Y_SENSORTYPE_enum;
 #endif
@@ -148,6 +149,7 @@ public:
     static const Y_SENSORTYPE_enum SENSORTYPE_IR = Y_SENSORTYPE_IR;
     static const Y_SENSORTYPE_enum SENSORTYPE_RES_PT1000 = Y_SENSORTYPE_RES_PT1000;
     static const Y_SENSORTYPE_enum SENSORTYPE_CHANNEL_OFF = Y_SENSORTYPE_CHANNEL_OFF;
+    static const Y_SENSORTYPE_enum SENSORTYPE_TYPE_C = Y_SENSORTYPE_TYPE_C;
     static const Y_SENSORTYPE_enum SENSORTYPE_INVALID = Y_SENSORTYPE_INVALID;
     static const double SIGNALVALUE_INVALID;
     static const string SIGNALUNIT_INVALID;
@@ -184,8 +186,8 @@ public:
      * YTemperature::SENSORTYPE_PT100_2WIRES, YTemperature::SENSORTYPE_RES_OHM,
      * YTemperature::SENSORTYPE_RES_NTC, YTemperature::SENSORTYPE_RES_LINEAR,
      * YTemperature::SENSORTYPE_RES_INTERNAL, YTemperature::SENSORTYPE_IR,
-     * YTemperature::SENSORTYPE_RES_PT1000 and YTemperature::SENSORTYPE_CHANNEL_OFF corresponding to the
-     * temperature sensor type
+     * YTemperature::SENSORTYPE_RES_PT1000, YTemperature::SENSORTYPE_CHANNEL_OFF and
+     * YTemperature::SENSORTYPE_TYPE_C corresponding to the temperature sensor type
      *
      * On failure, throws an exception or returns YTemperature::SENSORTYPE_INVALID.
      */
@@ -208,8 +210,8 @@ public:
      * YTemperature::SENSORTYPE_PT100_2WIRES, YTemperature::SENSORTYPE_RES_OHM,
      * YTemperature::SENSORTYPE_RES_NTC, YTemperature::SENSORTYPE_RES_LINEAR,
      * YTemperature::SENSORTYPE_RES_INTERNAL, YTemperature::SENSORTYPE_IR,
-     * YTemperature::SENSORTYPE_RES_PT1000 and YTemperature::SENSORTYPE_CHANNEL_OFF corresponding to the
-     * temperature sensor type
+     * YTemperature::SENSORTYPE_RES_PT1000, YTemperature::SENSORTYPE_CHANNEL_OFF and
+     * YTemperature::SENSORTYPE_TYPE_C corresponding to the temperature sensor type
      *
      * @return YAPI::SUCCESS if the call succeeds.
      *

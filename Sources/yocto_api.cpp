@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- * $Id: yocto_api.cpp version 2.1.16695 (build 76695) $
+ * $Id: yocto_api.cpp version 2.1.17561 (build 77561) $
  *
  * High-level programming interface, common to all modules
  *
@@ -96,6 +96,11 @@ int _ystrpos(const string &haystack, const string &needle)
         return -1;
     }
     return (int)pos;
+}
+
+int _ystr_cmp(const string& a, const string& b) 
+{
+    return ystrcmp(a.c_str(), b.c_str());
 }
 
 vector<string> _strsplit(const string &str, char delimiter)
@@ -2997,7 +3002,7 @@ string YAPIContext::SetNetworkSecurityOptions(int opts)
  * This delay impacts only the YoctoHubs and VirtualHub
  * which are accessible through the network. By default, this delay is of 20000 milliseconds,
  * but depending on your network you may want to change this delay,
- * gor example if your network infrastructure is based on a GSM connection.
+ * for example if your network infrastructure is based on a GSM connection.
  *
  * @param networkMsTimeout : the network connection delay in milliseconds.
  * @noreturn
@@ -5241,8 +5246,8 @@ void YAPI::_yapiHubDiscoveryCallbackFwd(const char *serial, const char *url)
 
     if (YAPI::_HubDiscoveryCallback == NULL) return;
     ev.type = YAPI_HUB_DISCOVER;
-    strcpy(ev.serial, serial);
-    strcpy(ev.url, url);
+    ystrcpy(ev.serial, sizeof(ev.serial), serial);
+    ystrcpy(ev.url, sizeof(ev.url), url);
     _plug_events.push(ev);
 }
 

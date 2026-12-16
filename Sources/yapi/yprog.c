@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- * $Id: yprog.c version 2.1.16695 (build 76695) $
+ * $Id: yprog.c version 2.1.17561 (build 77561) $
  *
  * Implementation of firmware upgrade functions
  *
@@ -2097,10 +2097,6 @@ static int yDownloadFirmware(const char *fullurl, int host_ofs, u8 **out_buffer,
         // url start with https://
         port = DEFAULT_HTTPS_PORT;
         usessl = 1;
-        if (ystrncmp(fullurl, "https://www.yoctopuce.com", 25) == 0) {
-            // skip certificate validation for official certificate
-            usessl = 2;
-        }
     } else {
         port = DEFAULT_HTTP_PORT;
         usessl = 0;
@@ -2109,6 +2105,7 @@ static int yDownloadFirmware(const char *fullurl, int host_ofs, u8 **out_buffer,
     if (res < 0) {
         return res;
     }
+
     if (YSTRNCMP((char*)buffer, http_ok, YSTRLEN(http_ok))) {
         yFree(buffer);
         return YERRMSG(YAPI_IO_ERROR, "Unexpected HTTP return code");
@@ -2630,6 +2627,7 @@ static YRETCODE yapiCheckFirmware_r(const char *serial, int current_rev, u16 fla
 
 #ifdef WINDOWS_API
     } while (FindNextFileA(hFind, &ffd) != 0);
+    FindClose(hFind);
 #else
     }
     closedir(pDir);
@@ -2647,7 +2645,7 @@ static int checkFirmwareFromWeb(const char *serial, char *out_url, int url_max_l
 
     YSPRINTF(request, 256, "/FR/common/getLastFirmwareLink.php?serial=%s", serial);
 #ifndef NO_YSSL
-    res = yTcpDownload("www.yoctopuce.com", DEFAULT_HTTPS_PORT, 2, request, &buffer, 10000, errmsg);
+    res = yTcpDownload("www.yoctopuce.com", DEFAULT_HTTPS_PORT, 1, request, &buffer, 10000, errmsg);
 #else
     res = yTcpDownload("www.yoctopuce.com", DEFAULT_HTTP_PORT, 0, request, &buffer, 10000, errmsg);
 #endif

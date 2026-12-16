@@ -152,6 +152,10 @@
          <Option virtualFolder="Yoctopuce/yapi" />
          <Option  compilerVar="CC" />
       </Unit>
+      <Unit filename="../../../Sources/yapi/rootca.c"></Unit>
+         <Option virtualFolder="Yoctopuce/yapi" />
+         <Option  compilerVar="CC" />
+      </Unit>
       <Unit filename="../../../Sources/yapi/yapi.h"></Unit>
          <Option virtualFolder="Yoctopuce/yapi" />
       </Unit>
@@ -312,6 +316,10 @@
          <Option virtualFolder="Yoctopuce/yapi/MbedTLS" />
       </Unit>
       <Unit filename="../../../Sources/yapi/mbedtls/library/ssl_msg.c"></Unit>
+         <Option virtualFolder="Yoctopuce/yapi/MbedTLS" />
+         <Option  compilerVar="CC" />
+      </Unit>
+      <Unit filename="../../../Sources/yapi/mbedtls/library/ssl_ticket.c"></Unit>
          <Option virtualFolder="Yoctopuce/yapi/MbedTLS" />
          <Option  compilerVar="CC" />
       </Unit>

@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- * $Id: yapi.c version 2.1.16695 (build 76695) $
+ * $Id: yapi.c version 2.1.17561 (build 77561) $
  *
  * Implementation of public entry points to the low-level API
  *
@@ -3860,8 +3860,9 @@ static void process_http(yThread *thread, HubSt *hub)
 
 #ifdef DEBUG_NET_NOTIFICATION
     char Dbuffer[1024];
-#endif
-    dbglog("hub(%s:%p) start http process\n", hub->url.org_url, hub);
+    sprintfURL(buffer, sizeof(buffer), &hub->url, 1);
+    dbglog("hub(%s:%p) start http process\n", buffer, hub);
+#endif      
     memset(&chunked_not_fifo,0,sizeof(chunked_not_fifo));
     while (!yThreadMustEnd(thread)) {
         // Handle async connections as well in this thread
@@ -5052,7 +5053,7 @@ static int yapiCheckLogicalName_internal(const char *name)
 static u16 yapiGetAPIVersion_internal(const char **version, const char **apidate)
 {
     if (version)
-        *version = "2.1.16695";
+        *version = "2.1.17561";
     if (apidate)
         *apidate = YOCTO_API_BUILD_DATE;
 

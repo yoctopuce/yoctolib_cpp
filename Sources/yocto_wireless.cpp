@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- * $Id: yocto_wireless.cpp version 2.1.16695 (build 76695) $
+ * $Id: yocto_wireless.cpp version 2.1.17561 (build 77561) $
  *
  * Implements yFindWireless(), the high-level API for Wireless functions
  *
@@ -555,7 +555,27 @@ int YWireless::startWlanScan(void)
  */
 int YWireless::joinNetwork(string ssid,string securityKey)
 {
-    return this->set_wlanConfig(YapiWrapper::ysprintf("INFRA:%s\\%s",ssid.c_str(),securityKey.c_str()));
+    int klen = 0;
+    string typ;
+    string tmp;
+    klen = (int)(securityKey).length();
+    if (klen >= 44 && klen <=60) {
+        //obfuscated key
+        return this->set_wlanConfig(YapiWrapper::ysprintf("INFRA:%s\\%s",ssid.c_str(),securityKey.c_str()));
+    } else {
+        typ = "WPA:";
+        if (klen > 4) {
+            tmp = securityKey.substr(0, 4);
+            if (tmp == "WPA:") {
+                securityKey = securityKey.substr(4, klen);
+            }
+            if (tmp == "WEP:") {
+                securityKey = securityKey.substr(4, klen);
+                typ = "WEP:";
+            }
+        }
+        return this->set_wlanConfig(YapiWrapper::ysprintf("INFRA:%s\\%s%s",ssid.c_str(),typ.c_str(),securityKey.c_str()));
+    }
 }
 
 /**

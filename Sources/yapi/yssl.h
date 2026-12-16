@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- * $Id: yssl.h version 2.1.16695 (build 76695) $
+ * $Id: yssl.h version 2.1.17561 (build 77561) $
  *
  *  Declaration of a client TCP stack
  *
@@ -69,6 +69,15 @@ __forceinline void __SSLLOG(fmt,...){}
 #ifdef WINDOWS_API
 #pragma comment(lib, "bcrypt.lib")
 #endif
+
+typedef struct {
+    const u8 yski[32];
+    const u8* der;
+    int der_len;
+} tsl_cert;
+
+extern const tsl_cert yrootca_list[];
+extern const int yrootca_count;
 
 #define YSSL_BUFFER_SIZE  1024
 #define YSSL_TCP_SOCK_CLOSED  1

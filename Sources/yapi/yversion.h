@@ -1,7 +1,7 @@
 #ifndef YOCTO_API_BUILD_NO
-#define YOCTO_API_BUILD_NO          "76695"
+#define YOCTO_API_BUILD_NO          "77561"
 #endif
-#define YBUILD_76695
+#define YBUILD_77561
 
 #ifndef YOCTO_API_BUILD_DATE
 #ifndef RC_INVOKED

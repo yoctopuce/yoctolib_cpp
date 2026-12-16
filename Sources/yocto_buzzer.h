@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- *  $Id: yocto_buzzer.h version 2.1.16695 (build 76695) $
+ *  $Id: yocto_buzzer.h version 2.1.17561 (build 77561) $
  *
  *  Declares yFindBuzzer(), the high-level API for Buzzer functions
  *

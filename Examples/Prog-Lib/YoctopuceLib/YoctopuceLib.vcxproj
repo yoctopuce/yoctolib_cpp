@@ -307,6 +307,7 @@
     <ClCompile Include="..\..\..\Sources\yapi\ypkt_win.c" />
     <ClCompile Include="..\..\..\Sources\yapi\ypkt_osx.c" />
     <ClCompile Include="..\..\..\Sources\yapi\yssl.c" />
+    <ClCompile Include="..\..\..\Sources\yapi\rootca.c" />
     <ClCompile Include="..\..\..\Sources\yapi\mbedtls\library\debug.c" />
     <ClCompile Include="..\..\..\Sources\yapi\mbedtls\library\error.c" />
     <ClCompile Include="..\..\..\Sources\yapi\mbedtls\library\ssl_ciphersuites.c" />

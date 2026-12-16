@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- *  $Id: yocto_compass.h version 2.1.16695 (build 76695) $
+ *  $Id: yocto_compass.h version 2.1.17561 (build 77561) $
  *
  *  Declares yFindCompass(), the high-level API for Compass functions
  *

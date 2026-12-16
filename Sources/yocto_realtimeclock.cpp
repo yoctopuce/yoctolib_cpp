@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- *  $Id: yocto_realtimeclock.cpp version 2.1.16695 (build 76695) $
+ *  $Id: yocto_realtimeclock.cpp version 2.1.17561 (build 77561) $
  *
  *  Implements yFindRealTimeClock(), the high-level API for RealTimeClock functions
  *

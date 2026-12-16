@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- * $Id: yocto_gyro.cpp version 2.1.16695 (build 76695) $
+ * $Id: yocto_gyro.cpp version 2.1.17561 (build 77561) $
  *
  * Implements yFindGyro(), the high-level API for Gyro functions
  *

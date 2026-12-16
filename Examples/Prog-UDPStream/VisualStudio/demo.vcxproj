@@ -231,6 +231,7 @@
     <ClCompile Include="..\..\..\Sources\yapi\ypkt_win.c" />
     <ClCompile Include="..\..\..\Sources\yapi\ypkt_osx.c" />
     <ClCompile Include="..\..\..\Sources\yapi\yssl.c" />
+    <ClCompile Include="..\..\..\Sources\yapi\rootca.c" />
     <ClCompile Include="..\..\..\Sources\yapi\mbedtls\library\debug.c" />
     <ClCompile Include="..\..\..\Sources\yapi\mbedtls\library\error.c" />
     <ClCompile Include="..\..\..\Sources\yapi\mbedtls\library\ssl_ciphersuites.c" />
@@ -238,6 +239,7 @@
     <ClCompile Include="..\..\..\Sources\yapi\mbedtls\library\ssl_cookie.c" />
     <ClCompile Include="..\..\..\Sources\yapi\mbedtls\library\ssl_debug_helpers_generated.c" />
     <ClCompile Include="..\..\..\Sources\yapi\mbedtls\library\ssl_msg.c" />
+    <ClCompile Include="..\..\..\Sources\yapi\mbedtls\library\ssl_ticket.c" />
     <ClCompile Include="..\..\..\Sources\yapi\mbedtls\library\ssl_tls.c" />
     <ClCompile Include="..\..\..\Sources\yapi\mbedtls\library\ssl_tls12_client.c" />
     <ClCompile Include="..\..\..\Sources\yapi\mbedtls\library\ssl_tls12_server.c" />

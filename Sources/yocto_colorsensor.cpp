@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- *  $Id: yocto_colorsensor.cpp version 2.1.16695 (build 76695) $
+ *  $Id: yocto_colorsensor.cpp version 2.1.17561 (build 77561) $
  *
  *  Implements yFindColorSensor(), the high-level API for ColorSensor functions
  *
